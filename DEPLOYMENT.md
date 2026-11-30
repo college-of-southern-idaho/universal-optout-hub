@@ -219,7 +219,7 @@ For a self-contained stack — **nginx (TLS termination) → app → PostgreSQL*
 
 ```bash
 cd optout-hub/deploy
-cp .env.example .env                              # APP_SECRET + POSTGRES_PASSWORD
+cp .env.example .env                              # APP_SECRET + POSTGRES_PASSWORD + ADMIN_BOOTSTRAP_PASSWORD
 ./gen-selfsigned-cert.sh your-host.example.edu    # or drop real certs in ./certs
 docker compose up -d --build
 ```
