@@ -27,7 +27,7 @@ cd optout-hub/deploy
 
 # 1. Configure secrets
 cp .env.example .env
-#   edit .env → set APP_SECRET (openssl rand -hex 32) and POSTGRES_PASSWORD
+#   edit .env → set APP_SECRET (openssl rand -hex 32), POSTGRES_PASSWORD, and ADMIN_BOOTSTRAP_PASSWORD
 
 # 2. Provide a TLS cert as certs/server.crt + certs/server.key
 ./gen-selfsigned-cert.sh your-host.example.edu     # testing only; or drop real certs in ./certs
@@ -39,8 +39,7 @@ docker compose up -d --build
 Then open **https://your-host.example.edu/** (or https://localhost/ with the
 self-signed cert — your browser will warn, which is expected for self-signed).
 
-On first start the app logs the generated bootstrap admin credentials — grab them
-from `docker compose logs app` and change the password immediately.
+On first start, an **admin** account (username `admin`) is created from `ADMIN_BOOTSTRAP_PASSWORD`. Log in with it, then change the password.
 
 ## TLS certificates
 

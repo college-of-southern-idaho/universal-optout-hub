@@ -43,6 +43,8 @@ services:
       # Security controls — the app enforces these itself, regardless of the proxy:
       APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env (generate: openssl rand -hex 32)}
       APP_SECRET_OLD: ${APP_SECRET_OLD:-}          # only during a key rotation
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?set ADMIN_BOOTSTRAP_PASSWORD in .env (the initial admin login)}
+      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:-admin}
       TRUST_PROXY: "1"                              # trust the one proxy hop (nginx)
       FORCE_HTTPS: "1"                              # redirect plaintext + send HSTS
       METRICS_TOKEN: ${METRICS_TOKEN:-}            # also blocked at nginx; token-guards /metrics

@@ -14,7 +14,7 @@ The fastest path to a running instance — **nginx (TLS) + app + PostgreSQL**, m
 
 ```bash
 cd optout-hub/deploy
-cp .env.example .env                  # set APP_SECRET + POSTGRES_PASSWORD
+cp .env.example .env                  # set APP_SECRET, POSTGRES_PASSWORD, ADMIN_BOOTSTRAP_PASSWORD
 ./gen-selfsigned-cert.sh localhost    # testing cert (use a real one in production)
 docker compose up -d --build
 ```

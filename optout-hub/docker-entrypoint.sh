@@ -7,5 +7,8 @@ set -e
 echo "[entrypoint] applying database migrations…"
 npm run migrate
 
+echo "[entrypoint] ensuring an initial admin account (idempotent)…"
+npm run bootstrap-admin
+
 echo "[entrypoint] starting Universal Opt-Out Hub…"
 exec npm start

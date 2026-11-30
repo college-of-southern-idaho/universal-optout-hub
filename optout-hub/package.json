@@ -16,6 +16,7 @@
     "start": "tsx src/api/server.ts",
     "dev": "tsx watch src/api/server.ts",
     "reencrypt": "tsx src/tools/reencrypt.ts",
+    "bootstrap-admin": "tsx src/tools/bootstrap-admin.ts",
     "test": "tsx --test test/*.test.ts",
     "test:integration": "node --import tsx --test --test-concurrency=1 test/integration/*.test.ts",
     "loadtest:seed": "tsx loadtest/seed.ts",
