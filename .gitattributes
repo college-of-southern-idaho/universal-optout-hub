@@ -1,0 +1,7 @@
+# Keep shell scripts and container entrypoints LF-only. CRLF line endings break
+# `#!/bin/sh` entrypoints inside Docker ("no such file or directory"), so enforce
+# LF regardless of the OS a contributor commits from.
+*.sh            text eol=lf
+docker-entrypoint.sh text eol=lf
+*.conf          text eol=lf
+Dockerfile      text eol=lf
