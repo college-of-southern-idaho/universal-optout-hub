@@ -29,8 +29,10 @@ cd optout-hub/deploy
 cp .env.example .env
 #   edit .env → set APP_SECRET (openssl rand -hex 32), POSTGRES_PASSWORD, and ADMIN_BOOTSTRAP_PASSWORD
 
-# 2. Provide a TLS cert as certs/server.crt + certs/server.key
-./gen-selfsigned-cert.sh your-host.example.edu     # testing only; or drop real certs in ./certs
+# 2. Provide a TLS cert at certs/server.crt + certs/server.key (see "TLS certificates" below).
+#    Quickest for testing — any OS with Docker, no bash/openssl needed:
+docker run --rm -v "$PWD/certs:/certs" alpine/openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+  -keyout /certs/server.key -out /certs/server.crt -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
 
 # 3. Build + run
 docker compose up -d --build
@@ -45,7 +47,17 @@ On first start, an **admin** account (username `admin`) is created from `ADMIN_B
 
 nginx reads `certs/server.crt` (full chain) and `certs/server.key`.
 
-- **Testing:** `./gen-selfsigned-cert.sh <hostname>` writes a self-signed pair.
+- **Testing — self-signed, no local tools (any OS with Docker):** generates the pair
+  straight into `certs/` using a throwaway openssl container:
+  ```bash
+  docker run --rm -v "$PWD/certs:/certs" alpine/openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+    -keyout /certs/server.key -out /certs/server.crt -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
+  ```
+  - Windows **cmd**: replace `"$PWD/certs:/certs"` with `"%cd%\certs:/certs"`.
+  - Windows **PowerShell**: use `"${PWD}\certs:/certs"`.
+  - If you already have bash + openssl (macOS/Linux/WSL/Git Bash), `./gen-selfsigned-cert.sh <hostname>` does the same thing.
+
+  Browsers will warn on a self-signed cert — click through; that's expected for local testing.
 - **Production:** use a real certificate.
   - *Let's Encrypt:* issue the cert on the host (e.g. with certbot; the nginx
     config already serves `/.well-known/acme-challenge/` from the `certbot-www`
