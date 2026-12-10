@@ -1498,7 +1498,7 @@ function renderSettings() {
   const groups = {};
   for (const s of CONFIG) (groups[s.group] = groups[s.group] || []).push(s);
   body.innerHTML = Object.entries(groups)
-    .map(([g, items]) => `<h3 class="rpt">${esc(g)}</h3>` + items.map(settingRow).join(''))
+    .map(([g, items]) => `<div class="settings-group"><h3>${esc(g)}</h3><div class="sg-body">${items.map(settingRow).join('')}</div></div>`)
     .join('');
 }
 
@@ -1506,18 +1506,17 @@ function settingRow(s) {
   const id = 'cfg-' + s.key;
   let control;
   if (s.kind === 'boolean') {
-    control = `<input type="checkbox" id="${id}" ${s.value ? 'checked' : ''} style="width:auto;margin:0">`;
+    control = `<input type="checkbox" id="${id}" class="set-check" ${s.value ? 'checked' : ''}>`;
   } else if (s.kind === 'select') {
     control = `<select id="${id}">${(s.options || []).map((o) => `<option ${o === s.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   } else if (s.kind === 'number') {
-    control = `<input type="number" id="${id}" value="${esc(s.value)}"${s.min != null ? ` min="${s.min}"` : ''} style="max-width:200px">`;
+    control = `<input type="number" id="${id}" value="${esc(s.value)}"${s.min != null ? ` min="${s.min}"` : ''}>`;
   } else {
-    control = `<input type="text" id="${id}" value="${esc(s.value)}" style="max-width:200px">`;
+    control = `<input type="text" id="${id}" value="${esc(s.value)}">`;
   }
-  return `<div style="margin:10px 0">
-    <label for="${id}" style="font-weight:600">${esc(s.label)}</label>
-    ${control}
-    ${s.help ? `<div class="muted" style="margin-top:2px">${esc(s.help)}</div>` : ''}
+  return `<div class="set-row">
+    <label for="${id}">${esc(s.label)}</label>
+    <div class="set-field">${control}${s.help ? `<div class="set-help">${esc(s.help)}</div>` : ''}</div>
   </div>`;
 }
 
