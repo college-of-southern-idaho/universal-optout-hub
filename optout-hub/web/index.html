@@ -167,30 +167,6 @@
   .muted { color: var(--ink-soft); font-size: 13px; }
   .reach { font-size: 14px; margin: 4px 0 14px; }
   h3.rpt { font-size: 14px; margin: 22px 0 8px; }
-
-  /* --- Settings page: grouped, aligned configuration panels ----------------- */
-  .settings-group { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; overflow: hidden; background: var(--card); }
-  .settings-group > h3 {
-    margin: 0; padding: 10px 16px; font-size: 12px; font-weight: 700;
-    letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
-    background: var(--paper); border-bottom: 1px solid var(--line); border-left: 3px solid var(--action);
-  }
-  .settings-group .sg-body { padding: 2px 16px 8px; }
-  .set-row {
-    display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 24px;
-    align-items: start; padding: 12px 2px; border-top: 1px solid var(--line);
-  }
-  .set-row:first-child { border-top: none; }
-  .set-row > label { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.5; }
-  .set-row .set-field input[type=text],
-  .set-row .set-field input[type=number],
-  .set-row .set-field select { width: 260px; max-width: 100%; margin: 0; }
-  .set-row .set-field input.set-check { width: auto; margin: 2px 0 0; }
-  .set-row .set-help { margin-top: 5px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; max-width: 60ch; }
-  @media (max-width: 640px) {
-    .set-row { grid-template-columns: 1fr; row-gap: 4px; }
-    .set-row > label { margin-bottom: 2px; }
-  }
   .svc-caps { display: flex; gap: 18px; flex-wrap: wrap; }
   .svc-caps .chk { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; }
   .svc-caps .chk input { width: auto; }
